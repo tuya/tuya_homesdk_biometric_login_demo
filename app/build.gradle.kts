@@ -41,6 +41,9 @@ android {
                 "proguard-rules.pro"
             )
         }
+        debug {
+            isMinifyEnabled = false
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -76,9 +79,9 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp-urlconnection:3.14.9")
 
     // App SDK 最新稳定安卓版：
-    implementation("com.thingclips.smart:thingsmart:6.7.3")
+    implementation("com.thingclips.smart:thingsmart:6.11.6")
 
-    implementation("com.thingclips.smart:thingsmart-biometrics-login:1.0.0")
+    implementation("com.thingclips.smart:thingsmart-biometrics-login:9.9.9-LOCAL")
     implementation("androidx.biometric:biometric:1.1.0")
 
 }
