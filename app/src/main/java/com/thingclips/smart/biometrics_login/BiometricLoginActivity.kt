@@ -104,6 +104,15 @@ class BiometricLoginActivity : AppCompatActivity() {
             accountName,
             countryCode,
             object : IThingBiometricFingerCallback {
+                override fun onBiometricAuthenticated() {
+                    runOnUiThread {
+                        if (!isFinishing) {
+                            binding.tvFingerPrint.text = "识别已通过，正在登录…"
+                            Log.d(TAG, "系统生物识别已通过，等待云端登录结果")
+                        }
+                    }
+                }
+
                 override fun onSuccess(user: User?) {
                     runOnUiThread {
                         if (!isFinishing) {
@@ -175,6 +184,7 @@ class BiometricLoginActivity : AppCompatActivity() {
     private fun setViewsClickable(clickable: Boolean) {
         binding.ivFingerPrint.isClickable = clickable
         binding.tvFingerPrint.isClickable = clickable
+        if (clickable) binding.tvFingerPrint.text = "点击登录"
     }
 
     private fun showErrorDialog(tips: String) {
