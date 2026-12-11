@@ -13,3 +13,12 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Local Android signing material and packages
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.apk
+*.aab
+/app/release/

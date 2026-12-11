@@ -8,6 +8,17 @@ fun demoSetting(name: String): String? = providers.environmentVariable(name)
     .orNull
     ?.takeIf { it.isNotBlank() }
 
+val releaseSigningSettings = listOf(
+    "DEMO_RELEASE_STORE_FILE",
+    "DEMO_RELEASE_STORE_PASSWORD",
+    "DEMO_RELEASE_KEY_ALIAS",
+    "DEMO_RELEASE_KEY_PASSWORD"
+)
+val releaseSigningValues = releaseSigningSettings.mapNotNull(::demoSetting)
+require(releaseSigningValues.isEmpty() || releaseSigningValues.size == releaseSigningSettings.size) {
+    "Set all release signing settings: ${releaseSigningSettings.joinToString()}."
+}
+
 android {
     namespace = "com.thingclips.smart.biometrics_login"
     compileSdk = 36
@@ -33,6 +44,16 @@ android {
         jniLibs.pickFirsts.add("lib/*/libthing_security_algorithm.so")
     }
 
+    if (releaseSigningValues.isNotEmpty()) {
+        val (storePath, storePass, alias, keyPass) = releaseSigningValues
+        signingConfigs.create("release") {
+            storeFile = rootProject.file(storePath)
+            storePassword = storePass
+            keyAlias = alias
+            keyPassword = keyPass
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -40,6 +61,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            signingConfig = signingConfigs.findByName("release")
         }
         debug {
             isMinifyEnabled = false
